@@ -1,0 +1,131 @@
+{
+  "kind": "build_request",
+  "title": "Car Rental Booking System with Customer, License & Payment Forms",
+  "projectName": "DriveEase Rentals",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor in Motoko that stores and manages car rental bookings, including customer details (full name, email, phone number, address), license details (license number, issuing state/country, expiry date), and payment records (amount, payment method, transaction status). Expose update/query functions to create, retrieve, and list bookings.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "car rental booking system adding a customer detail, license detail, and payment"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Booking type is defined with customer, license, and payment sub-records",
+        "createBooking function accepts all required fields and stores the record",
+        "getBooking function retrieves a booking by ID",
+        "listBookings function returns all stored bookings",
+        "All data persists across canister upgrades using stable storage"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a multi-step booking form UI with three clearly separated steps: (1) Customer Details — full name, email, phone, and address fields; (2) License Details — license number, issuing authority, and expiry date fields; (3) Payment — card number, cardholder name, expiry month/year, CVV, and booking amount display. Include a step indicator/progress bar and navigation buttons (Next, Back, Submit).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "adding a customer detail, license detail, and payment design"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A visible step indicator shows which of the 3 steps the user is on",
+        "Customer details step collects name, email, phone, and address with validation",
+        "License details step collects license number, issuing authority, and expiry date with validation",
+        "Payment step shows a styled card payment form with card number, cardholder name, expiry, and CVV fields",
+        "Next button is disabled if required fields in the current step are empty or invalid",
+        "Back button returns to the previous step without losing entered data",
+        "On Submit, the form data is sent to the backend createBooking function via the actor",
+        "A success confirmation screen is shown after successful submission"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a bookings dashboard page that lists all submitted car rental bookings in a table or card layout, showing customer name, license number, booking date, payment amount, and status. Include a button to start a new booking.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "car rental booking system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A dashboard view fetches and displays all bookings from the backend",
+        "Each booking entry shows: customer name, license number, booking date, amount, and status",
+        "A 'New Booking' button navigates to the booking form",
+        "An empty state message is shown when no bookings exist"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a polished, professional visual theme across the entire application using a dark charcoal and amber/gold color palette inspired by luxury car rental brands. Use clean card-based layouts, sharp typography, subtle shadows, and smooth step transition animations. Style all form fields with consistent rounded borders, focus states, and error messages in red. The payment step should resemble a realistic credit card form with a card preview graphic.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "payment design using css"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark charcoal background (#1a1a2e or similar) with amber/gold (#f5a623 or similar) accent colors used consistently",
+        "All form steps use card-based container with shadow and rounded corners",
+        "Form inputs have visible focus states with accent color outline",
+        "Inline validation errors are displayed in red beneath invalid fields",
+        "Payment form includes an animated card preview that updates as the user types",
+        "Step transitions are animated (slide or fade)",
+        "App is responsive and usable on mobile screen sizes"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Generate a branded hero/banner image for the car rental app header and a decorative credit card illustration for the payment step background.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "car rental booking system",
+          "payment design"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A hero banner image is rendered in the app header",
+        "A credit card decorative illustration is displayed in the payment step",
+        "Both images are served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor in backend/main.mo",
+    "Do not use Python or server-side CSS frameworks — use React with Tailwind CSS and TypeScript for the frontend",
+    "Do not use any external payment gateway APIs (Stripe, PayPal, etc.) — payment form is UI-only for this build",
+    "Do not modify files listed in frontend.immutablePaths"
+  ],
+  "nonGoals": [
+    "Real payment processing or integration with a payment gateway",
+    "User authentication or login system",
+    "Car inventory management or vehicle listing",
+    "Email or SMS notifications",
+    "Admin panel or role-based access control"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide panoramic banner showing a luxury sports car on an open road at golden hour, dark cinematic tone with amber highlights (car-rental-hero.dim_1200x400.png)",
+      "Stylized decorative credit card illustration with dark background, gold trim, and subtle shine effect (payment-card-bg.dim_600x380.png)"
+    ],
+    "edits": []
+  }
+}

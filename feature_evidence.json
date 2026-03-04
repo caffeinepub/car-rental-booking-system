@@ -1,0 +1,89 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-multi-step-booking-form-ui-with-three-clearly-separated-steps-1-customer-details-full-name-email-phone-and-address-fields-2-license-details-license-number-issuing-authority-and-expiry-date-fields-3-payment-card-number-cardholder-name-expiry-month-year-cvv-and-booking-amount-display-include-a-step-indicator-progress-bar-and-navigation-buttons-next-back-submit",
+      "featureTitle": "Build a multi-step booking form UI with three clearly separated steps: (1) Customer Details — full name, email, phone, and address fields; (2) License Details — license number, issuing authority, and expiry date fields; (3) Payment — card number, cardholder name, expiry month/year, CVV, and booking amount display. Include a step indicator/progress bar and navigation buttons (Next, Back, Submit).",
+      "files": [
+        "frontend/src/components/BookingForm.tsx",
+        "frontend/src/components/BookingSuccess.tsx",
+        "frontend/src/components/CustomerDetailsStep.tsx",
+        "frontend/src/components/LicenseDetailsStep.tsx",
+        "frontend/src/components/PaymentStep.tsx",
+        "frontend/src/components/StepIndicator.tsx",
+        "frontend/src/hooks/useBookingForm.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-bookings-dashboard-page-that-lists-all-submitted-car-rental-bookings-in-a-table-or-card-layout-showing-customer-name-license-number-booking-date-payment-amount-and-status-include-a-button-to-start-a-new-booking",
+      "featureTitle": "Create a bookings dashboard page that lists all submitted car rental bookings in a table or card layout, showing customer name, license number, booking date, payment amount, and status. Include a button to start a new booking.",
+      "files": [
+        "frontend/src/components/BookingCard.tsx",
+        "frontend/src/components/EmptyState.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-polished-professional-visual-theme-across-the-entire-application-using-a-dark-charcoal-and-amber-gold-color-palette-inspired-by-luxury-car-rental-brands-use-clean-card-based-layouts-sharp-typography-subtle-shadows-and-smooth-step-transition-animations-style-all-form-fields-with-consistent-rounded-borders-focus-states-and-error-messages-in-red-the-payment-step-should-resemble-a-realistic-credit-card-form-with-a-card-preview-graphic",
+      "featureTitle": "Apply a polished, professional visual theme across the entire application using a dark charcoal and amber/gold color palette inspired by luxury car rental brands. Use clean card-based layouts, sharp typography, subtle shadows, and smooth step transition animations. Style all form fields with consistent rounded borders, focus states, and error messages in red. The payment step should resemble a realistic credit card form with a card preview graphic.",
+      "files": [
+        "frontend/src/components/CardPreview.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-a-branded-hero-banner-image-for-the-car-rental-app-header-and-a-decorative-credit-card-illustration-for-the-payment-step-background",
+      "featureTitle": "Generate a branded hero/banner image for the car rental app header and a decorative credit card illustration for the payment step background.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/PaymentStep.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

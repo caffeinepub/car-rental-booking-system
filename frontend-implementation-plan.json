@@ -1,0 +1,141 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Car Rental Booking System with Customer, License & Payment Forms",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build a multi-step booking form UI with three clearly separated steps for customer details, license details, and payment information",
+      "acceptanceCriteria": [
+        "A visible step indicator shows which of the 3 steps the user is on",
+        "Customer details step collects name, email, phone, and address with validation",
+        "License details step collects license number, issuing authority, and expiry date with validation",
+        "Payment step shows a styled card payment form with card number, cardholder name, expiry, and CVV fields",
+        "Next button is disabled if required fields in the current step are empty or invalid",
+        "Back button returns to the previous step without losing entered data",
+        "On Submit, the form data is sent to the backend createBooking function via the actor",
+        "A success confirmation screen is shown after successful submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BookingForm.tsx",
+          "operation": "create",
+          "description": "Create a multi-step booking form component with three steps: Customer Details, License Details, and Payment. Include step indicator, form state management using React hooks, validation for each step, navigation buttons (Next/Back/Submit), and integration with backend actor to call createBooking. Display success confirmation after submission. Use controlled inputs with inline validation error messages."
+        },
+        {
+          "path": "frontend/src/components/StepIndicator.tsx",
+          "operation": "create",
+          "description": "Create a visual step indicator component that displays three steps (Customer Details, License Details, Payment) with highlighting for the current active step. Use amber/gold accent color for active step and grey for inactive steps."
+        },
+        {
+          "path": "frontend/src/components/CustomerDetailsStep.tsx",
+          "operation": "create",
+          "description": "Create the Customer Details step component with form fields for full name, email, phone number, and address. Include inline validation for email format and required fields. Export field values and validation state to parent BookingForm component."
+        },
+        {
+          "path": "frontend/src/components/LicenseDetailsStep.tsx",
+          "operation": "create",
+          "description": "Create the License Details step component with form fields for license number, issuing state/country, and expiry date. Include validation for required fields and date format. Export field values and validation state to parent BookingForm component."
+        },
+        {
+          "path": "frontend/src/components/PaymentStep.tsx",
+          "operation": "create",
+          "description": "Create the Payment step component with a credit card form including card number, cardholder name, expiry month/year, CVV, and booking amount display. Include an animated card preview graphic that updates as user types. Add input masking for card number and CVV. Include validation for card number format and required fields. Reference the generated image frontend/public/assets/generated/payment-card-bg.dim_600x380.png as a decorative background element."
+        },
+        {
+          "path": "frontend/src/components/BookingSuccess.tsx",
+          "operation": "create",
+          "description": "Create a success confirmation component that displays after successful booking submission. Show booking confirmation details including booking ID and a button to return to dashboard or create a new booking."
+        },
+        {
+          "path": "frontend/src/hooks/useBookingForm.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage booking form state, step navigation, validation logic, and backend submission. Handle form data persistence across steps and coordinate with the backend actor's createBooking function."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create a bookings dashboard page that lists all submitted car rental bookings with customer, license, and payment details",
+      "acceptanceCriteria": [
+        "A dashboard view fetches and displays all bookings from the backend",
+        "Each booking entry shows: customer name, license number, booking date, amount, and status",
+        "A 'New Booking' button navigates to the booking form",
+        "An empty state message is shown when no bookings exist"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create a dashboard page that fetches all bookings using the backend actor's listBookings function. Display bookings in a card-based layout showing customer name, license number, booking date, payment amount, and transaction status. Include a 'New Booking' button that navigates to the booking form. Show an empty state message when no bookings exist. Use the dark charcoal and amber/gold theme with card shadows and clean typography."
+        },
+        {
+          "path": "frontend/src/components/BookingCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable booking card component that displays a single booking's details including customer name, license number, rental dates, payment amount, and transaction status. Style with dark charcoal background, amber accents, rounded corners, and subtle shadow."
+        },
+        {
+          "path": "frontend/src/components/EmptyState.tsx",
+          "operation": "create",
+          "description": "Create an empty state component to display when no bookings exist. Include friendly messaging and a call-to-action to create the first booking. Style consistently with the dark charcoal and amber theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a polished, professional visual theme using dark charcoal and amber/gold color palette with clean card-based layouts, smooth animations, and styled form elements",
+      "acceptanceCriteria": [
+        "Dark charcoal background (#1a1a2e or similar) with amber/gold (#f5a623 or similar) accent colors used consistently",
+        "All form steps use card-based container with shadow and rounded corners",
+        "Form inputs have visible focus states with accent color outline",
+        "Inline validation errors are displayed in red beneath invalid fields",
+        "Payment form includes an animated card preview that updates as the user types",
+        "Step transitions are animated (slide or fade)",
+        "App is responsive and usable on mobile screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with dark charcoal background color (#1a1a2e), amber/gold accent color (#f5a623), and custom CSS variables for the luxury car rental theme. Add base styles for cards, shadows, form inputs with focus states, error message styling in red, and animation utilities for smooth step transitions. Ensure responsive design rules for mobile screens."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration to include custom color palette (charcoal-dark: #1a1a2e, amber-gold: #f5a623), custom shadows for card components, animation classes for step transitions (slide, fade), and responsive breakpoints. Add custom border radius values for consistent rounded corners across form elements and cards."
+        },
+        {
+          "path": "frontend/src/components/CardPreview.tsx",
+          "operation": "create",
+          "description": "Create an animated credit card preview component that displays a visual representation of a credit card and updates dynamically as the user types card number, cardholder name, and expiry date in the payment form. Style with dark background, gold trim effects, and smooth CSS transitions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Wire generated branded hero/banner image and decorative credit card illustration into the application UI",
+      "acceptanceCriteria": [
+        "A hero banner image is rendered in the app header",
+        "A credit card decorative illustration is displayed in the payment step",
+        "Both images are served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create an application header component that displays the app branding and includes the generated hero banner image from frontend/public/assets/generated/car-rental-hero.dim_1200x400.png. Style with dark charcoal background and ensure the banner is responsive across screen sizes."
+        },
+        {
+          "path": "frontend/src/components/PaymentStep.tsx",
+          "operation": "modify",
+          "description": "Update the PaymentStep component to include the generated decorative credit card illustration from frontend/public/assets/generated/payment-card-bg.dim_600x380.png as a background or decorative element. Position it tastefully within the payment form card without obstructing form fields."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Header component into the main App layout so it appears on all pages. Set up React Router routes for Dashboard (/), BookingForm (/booking), and BookingSuccess (/booking/success). Ensure smooth navigation between routes and consistent layout structure with the header at the top."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with dark charcoal/amber OKLCH color system, custom form input/button/card component classes, step transition animations (slideInRight, slideInLeft, fadeIn, scaleIn), and scrollbar styling.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Inter/Playfair Display fonts, custom card/gold box shadows, step transition animation keyframes, and additional border radius tokens.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations — listBookings, getBooking, and createBooking mutation with cache invalidation.",
+  "frontend/src/components/Header.tsx": "App header with hero banner image, LuxeDrive branding, car icon, and navigation callback to dashboard.",
+  "frontend/src/components/StepIndicator.tsx": "Visual 3-step progress indicator with completed/active/inactive states, animated connector line, and mobile-friendly label display.",
+  "frontend/src/components/CustomerDetailsStep.tsx": "Step 1 form collecting full name, email, phone, and address with inline validation error messages and animated entry.",
+  "frontend/src/components/LicenseDetailsStep.tsx": "Step 2 form collecting license number, issuing state/country, and expiry date with validation and a security info callout.",
+  "frontend/src/components/CardPreview.tsx": "Animated 3D flip credit card preview component that updates dynamically as the user types card details, showing front/back faces with the payment card background image.",
+  "frontend/src/components/PaymentStep.tsx": "Step 3 payment form with animated card preview, rental info fields (vehicle ID, dates), card details (number, holder, expiry, CVV), and amount input.",
+  "frontend/src/components/BookingSuccess.tsx": "Success confirmation screen shown after booking submission, displaying booking ID, customer name, amount, status badge, and navigation actions.",
+  "frontend/src/hooks/useBookingForm.ts": "Custom hook managing multi-step form state, field updates, per-step validation logic, and step navigation (forward/backward).",
+  "frontend/src/components/BookingForm.tsx": "Multi-step booking form orchestrator that renders the correct step component, handles navigation, calls the createBooking mutation, and shows the success screen on completion.",
+  "frontend/src/components/BookingCard.tsx": "Reusable card component displaying a single booking's details including customer name, license, vehicle, rental period, amount, and status badge.",
+  "frontend/src/components/EmptyState.tsx": "Empty state component shown when no bookings exist, with a car icon, friendly message, and CTA button to create the first booking.",
+  "frontend/src/pages/Dashboard.tsx": "Dashboard page fetching and displaying all bookings in a responsive grid with stats bar, skeleton loading states, error handling, and a New Booking button.",
+  "frontend/src/App.tsx": "Root app component managing view state (dashboard/booking), rendering Header, main content area, and footer with caffeine.ai attribution."
+}

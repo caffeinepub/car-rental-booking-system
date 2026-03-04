@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark charcoal + amber/gold theme */
+    --background: 0.14 0.01 265;
+    --foreground: 0.93 0.01 80;
+
+    --card: 0.18 0.015 265;
+    --card-foreground: 0.93 0.01 80;
+
+    --popover: 0.2 0.015 265;
+    --popover-foreground: 0.93 0.01 80;
+
+    --primary: 0.72 0.17 65;
+    --primary-foreground: 0.12 0.01 265;
+
+    --secondary: 0.22 0.015 265;
+    --secondary-foreground: 0.85 0.01 80;
+
+    --muted: 0.22 0.015 265;
+    --muted-foreground: 0.58 0.01 265;
+
+    --accent: 0.72 0.17 65;
+    --accent-foreground: 0.12 0.01 265;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.015 265;
+    --input: 0.24 0.015 265;
+    --ring: 0.72 0.17 65;
+
+    --chart-1: 0.72 0.17 65;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.16 0.015 265;
+    --sidebar-foreground: 0.93 0.01 80;
+    --sidebar-primary: 0.72 0.17 65;
+    --sidebar-primary-foreground: 0.12 0.01 265;
+    --sidebar-accent: 0.22 0.015 265;
+    --sidebar-accent-foreground: 0.85 0.01 80;
+    --sidebar-border: 0.28 0.015 265;
+    --sidebar-ring: 0.72 0.17 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply w-full bg-input border border-border rounded-lg px-4 py-3 text-foreground placeholder-muted-foreground
+           focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-foreground mb-1.5;
+  }
+
+  .form-error {
+    @apply text-destructive text-xs mt-1 flex items-center gap-1;
+  }
+
+  .step-card {
+    @apply bg-card rounded-2xl shadow-card border border-border p-6 md:p-8;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-xl
+           hover:opacity-90 active:scale-95 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-semibold px-6 py-3 rounded-xl
+           hover:bg-muted active:scale-95 transition-all duration-200 border border-border;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 0 20px rgba(245, 166, 35, 0.25);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.82 0.18 75), oklch(0.65 0.16 55));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-shine {
+    background: linear-gradient(
+      135deg,
+      oklch(0.22 0.02 265) 0%,
+      oklch(0.26 0.025 265) 50%,
+      oklch(0.22 0.02 265) 100%
+    );
+  }
+}
+
+/* Step transition animations */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Card number input spacing */
+.card-number-input {
+  letter-spacing: 0.2em;
+  font-family: 'Courier New', monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.16 0.015 265);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.32 0.02 265);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.72 0.17 65);
+}

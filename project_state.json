@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Car rental booking system with customer details, license details, and payment — built using Python and CSS.",
+  "architectural_notes": [
+    "Built with Python (backend/logic) and CSS (styling/design)",
+    "Core modules: customer details, license details, payment"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide panoramic banner showing a luxury sports car on an open road at golden hour, dark cinematic tone with amber highlights (car-rental-hero.dim_1200x400.png)\n- Stylized decorative credit card illustration with dark background, gold trim, and subtle shine effect (payment-card-bg.dim_600x380.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-multi-step-booking-form-ui-with-three-clearly-separated-steps-1-customer-details-full-name-email-phone-and-address-fields-2-license-details-license-number-issuing-authority-and-expiry-date-fields-3-payment-card-number-cardholder-name-expiry-month-year-cvv-and-booking-amount-display-include-a-step-indicator-progress-bar-and-navigation-buttons-next-back-submit",
+      "title": "Build a multi-step booking form UI with three clearly separated steps: (1) Customer Details — full name, email, phone, and address fields; (2) License Details — license number, issuing authority, and expiry date fields; (3) Payment — card number, cardholder name, expiry month/year, CVV, and booking amount display. Include a step indicator/progress bar and navigation buttons (Next, Back, Submit).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-bookings-dashboard-page-that-lists-all-submitted-car-rental-bookings-in-a-table-or-card-layout-showing-customer-name-license-number-booking-date-payment-amount-and-status-include-a-button-to-start-a-new-booking",
+      "title": "Create a bookings dashboard page that lists all submitted car rental bookings in a table or card layout, showing customer name, license number, booking date, payment amount, and status. Include a button to start a new booking.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-polished-professional-visual-theme-across-the-entire-application-using-a-dark-charcoal-and-amber-gold-color-palette-inspired-by-luxury-car-rental-brands-use-clean-card-based-layouts-sharp-typography-subtle-shadows-and-smooth-step-transition-animations-style-all-form-fields-with-consistent-rounded-borders-focus-states-and-error-messages-in-red-the-payment-step-should-resemble-a-realistic-credit-card-form-with-a-card-preview-graphic",
+      "title": "Apply a polished, professional visual theme across the entire application using a dark charcoal and amber/gold color palette inspired by luxury car rental brands. Use clean card-based layouts, sharp typography, subtle shadows, and smooth step transition animations. Style all form fields with consistent rounded borders, focus states, and error messages in red. The payment step should resemble a realistic credit card form with a card preview graphic.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-branded-hero-banner-image-for-the-car-rental-app-header-and-a-decorative-credit-card-illustration-for-the-payment-step-background",
+      "title": "Generate a branded hero/banner image for the car rental app header and a decorative credit card illustration for the payment step background.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Customer detail form (name, contact, address, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "License detail form (license number, expiry, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Payment design/form (card details, amount, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend actor in Motoko that stores and manages car rental bookings, including customer details (full name, email, phone number, address), license details (license number, issuing state/country, expiry date), and payment records (amount, payment method, transaction status). Expose update/query functions to create, retrieve, and list bookings.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Car Rental Booking System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
